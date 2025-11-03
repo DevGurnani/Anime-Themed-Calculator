@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Themed Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8b6d2 0%, #b6e0fe 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .calculator {
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            padding: 32px 24px;
+            width: 340px;
+            position: relative;
+            overflow: hidden;
+        }
+        .calculator::before {
+            content: "";
+            position: absolute;
+            top: -40px; left: -40px;
+            width: 120px; height: 120px;
+            background: url('https://i.imgur.com/2yaf2wb.png') no-repeat center/contain;
+            opacity: 0.18;
+            z-index: 0;
+        }
+        .calculator h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: #ff69b4;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #fff;
+        }
+        .display {
+            background: #f3f6fa;
+            border-radius: 12px;
+            padding: 18px 12px;
+            font-size: 1.6rem;
+            color: #333;
+            text-align: right;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(255,105,180,0.08);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 40px;
+            overflow-x: auto;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        button {
+            background: linear-gradient(135deg, #f8b6d2 0%, #b6e0fe 100%);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(182,224,254,0.18);
+            padding: 18px 0;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            outline: none;
+            position: relative;
+        }
+        button:active {
+            transform: scale(0.97);
+            box-shadow: 0 1px 4px rgba(255,105,180,0.18);
+        }
+        button.operator {
+            background: linear-gradient(135deg, #ff69b4 0%, #b6e0fe 100%);
+            color: #fff;
+        }
+        button.equal {
+            background: linear-gradient(135deg, #b6e0fe 0%, #ff69b4 100%);
+            color: #fff;
+            grid-column: span 2;
+        }
+        button.clear {
+            background: linear-gradient(135deg, #ffb6b6 0%, #b6e0fe 100%);
+            color: #fff;
+        }
+        .anime-chibi {
+            position: absolute;
+            bottom: -24px; right: -24px;
+            width: 100px;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>Anime Calc ✨</h2>
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="input('%')" class="operator">%</button>
+            <button onclick="input('/')" class="operator">÷</button>
+            <button onclick="del()" class="operator">⌫</button>
+            <button onclick="input('7')">7</button>
+            <button onclick="input('8')">8</button>
+            <button onclick="input('9')">9</button>
+            <button onclick="input('*')" class="operator">×</button>
+            <button onclick="input('4')">4</button>
+            <button onclick="input('5')">5</button>
+            <button onclick="input('6')">6</button>
+            <button onclick="input('-')" class="operator">−</button>
+            <button onclick="input('1')">1</button>
+            <button onclick="input('2')">2</button>
+            <button onclick="input('3')">3</button>
+            <button onclick="input('+')" class="operator">+</button>
+            <button onclick="input('0')" style="grid-column: span 2;">0</button>
+            <button onclick="input('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+        <img src="https://i.imgur.com/0y0y0y0.png" alt="Anime Chibi" class="anime-chibi">
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let current = '0';
+        let resetNext = false;
+
+        function input(val) {
+            if (resetNext) {
+                current = (/[0-9.]/.test(val)) ? val : current + val;
+                resetNext = false;
+            } else {
+                if (current === '0' && val !== '.') {
+                    current = val;
+                } else {
+                    current += val;
+                }
+            }
+            display.textContent = current;
+        }
+
+        function clearDisplay() {
+            current = '0';
+            display.textContent = current;
+        }
+
+        function del() {
+            if (current.length > 1) {
+                current = current.slice(0, -1);
+            } else {
+                current = '0';
+            }
+            display.textContent = current;
+        }
+
+        function calculate() {
+            try {
+                let result = eval(current.replace(/÷/g, '/').replace(/×/g, '*').replace(/−/g, '-'));
+                current = result.toString();
+                display.textContent = current;
+                resetNext = true;
+            } catch {
+                display.textContent = 'Error';
+                resetNext = true;
+            }
+        }
+    </script>
+</body>
+</html>
